@@ -345,6 +345,7 @@ body.menu-open{overflow:hidden}
   .menu,.menu-links a,.menu-cta,.burger span{transition:none!important}
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (min-width:900px){.share-grid.share-2{grid-template-columns:1fr 1fr;align-items:center}}
 </style>
 </head>
 <body>
@@ -585,26 +586,25 @@ body.menu-open{overflow:hidden}
     <div class="center reveal">
       <span class="eyebrow">Cómo funciona</span>
       <h2>Tres pasos y listo</h2>
-      <p class="lead">De fácil acceso, configuración rápida y sencilla.</p>
     </div>
     <div class="steps">
       <article class="step reveal">
         <span class="step-num">01</span>
         <div class="ico"><i data-lucide="credit-card"></i></div>
         <h3>Te suscribís</h3>
-        <p>Elegís el plan de USD 4 por mes y pagás con Mercado Pago.</p>
+        <p>USD 4 por mes con Mercado Pago.</p>
       </article>
       <article class="step reveal">
         <span class="step-num">02</span>
         <div class="ico"><i data-lucide="smartphone"></i></div>
         <h3>Bajás la app</h3>
-        <p>Instalás la app de W-7 en tu celular Android e iniciás sesión.</p>
+        <p>La app de W-7 para Android.</p>
       </article>
       <article class="step reveal">
         <span class="step-num">03</span>
         <div class="ico"><i data-lucide="wifi"></i></div>
-        <h3>Tu celular se conecta solo</h3>
-        <p>Cuando estás dentro del radio de una casa W-7, se conecta automáticamente.</p>
+        <h3>Te conectás solo</h3>
+        <p>Cerca de una casa W-7, sin claves.</p>
       </article>
     </div>
   </div>
@@ -615,8 +615,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Precio</span>
-      <h2>Un solo plan, sin letra chica</h2>
-      <p class="lead">Lo que ves es lo que pagás.</p>
+      <h2>Un solo plan</h2>
     </div>
     <div class="price-card reveal">
       <div class="price-top">
@@ -625,12 +624,10 @@ body.menu-open{overflow:hidden}
         <p>Impuestos incluidos · El mes dura 30 días</p>
       </div>
       <div class="price-body">
-        <h3>Todo incluido en el plan</h3>
+        <h3>Incluye</h3>
         <ul class="checks">
           <li><i data-lucide="circle-check"></i>Wifi en todas las casas W-7 del país</li>
-          <li><i data-lucide="circle-check"></i>Conexión automática con la app de Android</li>
-          <li><i data-lucide="circle-check"></i>Nunca ves ni escribís claves</li>
-          <li><i data-lucide="circle-check"></i>Usás el módem que ya tenés</li>
+          <li><i data-lucide="circle-check"></i>Sin equipos: usás tu módem</li>
           <li><i data-lucide="circle-check"></i>Sin contrato: cancelás cuando quieras</li>
         </ul>
         <a href="#contacto" class="btn btn-primary" data-cta="suscribirme">Quiero sumarme<i data-lucide="arrow-right"></i></a>
@@ -645,25 +642,15 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="share reveal">
       <span class="eyebrow">Para quienes comparten</span>
-      <h2>Compartís un poco, ganás todo el país</h2>
-      <p class="lead">Cada casa W-7 suma una parte de su internet a la red. Así todos los vecinos tienen wifi en más lugares. Y por cada nodo que tenés en tu casa, cobrás <strong>USD 10 por mes</strong>.</p>
+      <h2>Compartí y cobrá</h2>
+      <p class="lead">Por cada nodo W-7 en tu casa cobrás <strong>USD 10 por mes</strong>.</p>
 
-      <div class="share-grid">
+      <div class="share-grid share-2">
         <div class="share-col">
-          <h3><i data-lucide="gift"></i>Qué ganás</h3>
           <ul>
-            <li><i data-lucide="circle-check"></i><span><strong>USD 10 por mes</strong> por cada nodo que tengas en tu casa.</span></li>
-            <li><i data-lucide="circle-check"></i>Wifi en cualquier casa W-7 del país, no solo en la tuya.</li>
-            <li><i data-lucide="circle-check"></i>Gastás menos datos del celular cuando estás afuera.</li>
-            <li><i data-lucide="circle-check"></i>Ayudás a que tu barrio esté mejor conectado.</li>
-          </ul>
-        </div>
-        <div class="share-col">
-          <h3><i data-lucide="shield-check"></i>Por qué es seguro</h3>
-          <ul>
-            <li><i data-lucide="circle-check"></i>La red compartida está separada de la red privada de tu casa.</li>
-            <li><i data-lucide="circle-check"></i>Nadie que se conecte puede ver tus equipos, fotos ni archivos.</li>
-            <li><i data-lucide="circle-check"></i>Tu clave de siempre no cambia y no se la das a nadie.</li>
+            <li><i data-lucide="circle-check"></i><span><strong>USD 10 por mes</strong> por cada nodo.</span></li>
+            <li><i data-lucide="circle-check"></i>Tu red privada queda separada.</li>
+            <li><i data-lucide="circle-check"></i>Nadie ve tus equipos ni tus archivos.</li>
           </ul>
         </div>
         <div class="net-diagram" aria-hidden="true">
@@ -697,29 +684,20 @@ body.menu-open{overflow:hidden}
   <div class="wrap faq-layout">
     <div class="center faq-head reveal">
       <span class="eyebrow">Preguntas frecuentes</span>
-      <h2>Lo que más nos preguntan</h2>
-      <p class="lead">Respuestas cortas a las dudas de siempre.</p>
+      <h2>Dudas comunes</h2>
       <p class="faq-more">¿No está tu pregunta? <a href="#contacto">Escribinos</a></p>
     </div>
     <div class="faq">
       <details class="reveal"><summary>¿Necesito comprar un router?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>No. W-7 funciona con el módem que ya tenés en tu casa. No tenés que comprar ni instalar ningún equipo.</p></details>
+        <p>No. Usás el módem que ya tenés.</p></details>
       <details class="reveal"><summary>¿Funciona en iPhone?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>Por ahora no. La app está disponible solo para celulares Android.</p></details>
-      <details class="reveal"><summary>¿Pueden ver mis cosas si comparto mi internet?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>No. La red que compartís está separada de la red privada de tu casa. Quien se conecta a W-7 no puede ver tus equipos, tus fotos ni tus archivos.</p></details>
-      <details class="reveal"><summary>¿Tengo que saber alguna clave?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>No. La app conecta tu celular sola a las redes W-7 cercanas. Nunca vas a ver ni escribir una clave.</p></details>
-      <details class="reveal"><summary>¿Cuánto cuesta y cómo pago?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>USD 4 por mes, con impuestos incluidos. Cada mes dura 30 días. Pagás con Mercado Pago.</p></details>
-      <details class="reveal"><summary>¿Cobro algo por compartir mi internet?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>Sí. Por cada nodo W-7 que tengas en tu casa cobrás USD 10 por mes. Escribinos por WhatsApp y te contamos cómo sumar el tuyo.</p></details>
-      <details class="reveal"><summary>¿Cómo cancelo?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>Cuando quieras. No hay contrato ni permanencia. Si tenés dudas para darte de baja, escribinos por WhatsApp y te ayudamos.</p></details>
+        <p>Por ahora solo en Android.</p></details>
+      <details class="reveal"><summary>¿Pueden ver mis cosas si comparto?<span class="pm"><i data-lucide="plus"></i></span></summary>
+        <p>No. La red W-7 está separada de tu red privada.</p></details>
       <details class="reveal"><summary>¿Dónde hay casas W-7?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>La red crece a medida que se suman vecinos. Escribinos por WhatsApp con tu barrio y te contamos cómo está la zona.</p></details>
-      <details class="reveal"><summary>¿Me viene a instalar alguien?<span class="pm"><i data-lucide="plus"></i></span></summary>
-        <p>No hace falta. Todo se hace desde tu celular y con el módem que ya tenés.</p></details>
+        <p>Escribinos con tu barrio y te contamos.</p></details>
+      <details class="reveal"><summary>¿Cómo cancelo?<span class="pm"><i data-lucide="plus"></i></span></summary>
+        <p>Cuando quieras, sin trámites.</p></details>
     </div>
   </div>
 </section>
@@ -729,13 +707,12 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Contacto</span>
-      <h2>¿Querés sumarte o tenés dudas?</h2>
-      <p class="lead">Escribinos y te respondemos por WhatsApp.</p>
+      <h2>¿Te sumás?</h2>
     </div>
     <div class="contact-grid">
       <div class="box reveal">
-        <h3>Hablemos por WhatsApp</h3>
-        <p>Es la forma más rápida. Contanos en qué barrio estás y te ayudamos a empezar.</p>
+        <h3>Por WhatsApp</h3>
+        <p>La forma más rápida.</p>
         <a class="btn btn-wa" id="wa-btn" href="#" target="_blank" rel="noopener">
           <svg width="26" height="26"><use href="#i-wa"/></svg>Escribinos por WhatsApp
         </a>
