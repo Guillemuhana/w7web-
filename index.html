@@ -393,6 +393,61 @@ body.menu-open{overflow:hidden}
   .foot > :not(:first-child){display:none}
   .foot-bottom{margin-top:14px;padding-top:12px}
 }
+
+/* ===== Asistente virtual ===== */
+.chat-fab{position:fixed;right:16px;bottom:16px;z-index:45;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2DBFC6,#0E8791);box-shadow:0 14px 30px -10px rgba(11,42,92,.6);transition:transform .2s,bottom .3s}
+.chat-fab:hover{transform:scale(1.06)}
+.chat-fab svg{width:28px;height:28px}
+.chat-fab::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(45,191,198,.6);animation:fabPulse 2.4s ease-out infinite}
+.mobile-cta.show ~ .chat-fab{bottom:80px}
+.chat-fab .dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#FFC107;border:2px solid #fff}
+.chat-tip{position:fixed;right:86px;bottom:26px;z-index:45;max-width:230px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:var(--navy);font-size:.88rem;font-weight:600;box-shadow:0 12px 30px -12px rgba(11,42,92,.45);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s,transform .3s,bottom .3s}
+.chat-tip.show{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.mobile-cta.show ~ .chat-tip{bottom:90px}
+.chat-open .chat-fab,.chat-open .chat-tip{opacity:0;pointer-events:none}
+@keyframes fabPulse{0%{box-shadow:0 0 0 0 rgba(45,191,198,.55)}100%{box-shadow:0 0 0 16px rgba(45,191,198,0)}}
+.chat{position:fixed;z-index:60;inset:0;display:flex;flex-direction:column;background:#F6F8FB;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.chat-open .chat{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.chat-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(135deg,#123C7E,#0B2A5C);color:#fff}
+.chat-av{position:relative;flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2DBFC6,#0E8791);font-weight:800}
+.chat-av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#1FC35A;border:2px solid #0B2A5C}
+.chat-head b{display:block;font-size:1rem;line-height:1.2}
+.chat-head small{display:block;font-size:.76rem;color:#B9C7DE}
+.chat-head .grow{flex:1;min-width:0}
+.chat-x,.chat-wa{flex:0 0 40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);text-decoration:none}
+.chat-x:hover,.chat-wa:hover{background:rgba(255,255,255,.22)}
+.chat-x svg,.chat-wa svg{width:20px;height:20px}
+.chat-body{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;animation:msgIn .25s ease-out}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--navy);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.user{align-self:flex-end;background:#0E8791;color:#fff;border-bottom-right-radius:6px}
+.msg a{color:inherit;font-weight:600}
+.msg .wa-go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 14px;border-radius:999px;background:#0E8791;color:#fff;font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.msg .wa-go svg{width:18px;height:18px}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9AACC6;animation:typing 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chips-q{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
+.chips-q button{border:1px solid #BFE6E8;background:#fff;color:#0E8791;font:inherit;font-size:.86rem;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer}
+.chips-q button:hover{background:#E9F7F8}
+.chat-foot{padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.chat-form{display:flex;align-items:flex-end;gap:8px}
+.chat-form textarea{flex:1;resize:none;max-height:120px;min-height:46px;padding:12px 14px;border:1.5px solid var(--line);border-radius:22px;font:inherit;font-size:16px;line-height:1.35;color:var(--navy);background:#F6F8FB;outline:none}
+.chat-form textarea:focus{border-color:#17A5AE;background:#fff}
+.chat-send{flex:0 0 46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:#0E8791;transition:opacity .2s}
+.chat-send:disabled{opacity:.4;cursor:default}
+.chat-send svg{width:20px;height:20px}
+.chat-note{margin-top:6px;text-align:center;font-size:.7rem;color:var(--muted)}
+body.chat-open{overflow:hidden}
+@media (min-width:700px){
+  .chat{inset:auto 20px 20px auto;width:390px;height:min(620px,calc(100vh - 40px));border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(11,42,92,.55)}
+  body.chat-open{overflow:auto}
+  .chat-fab{right:24px;bottom:24px}
+  .chat-tip{right:96px;bottom:34px}
+}
+@media (prefers-reduced-motion:reduce){.chat-fab::after,.msg,.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -807,6 +862,30 @@ body.menu-open{overflow:hidden}
 
 <div class="mobile-cta" id="mobile-cta"><a href="#precio" class="btn btn-primary">Quiero sumarme</a></div>
 
+<!-- Asistente virtual -->
+<button class="chat-fab" id="chat-fab" type="button" aria-label="Abrir chat con la asistente virtual" aria-controls="chat" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+  <span class="dot" aria-hidden="true"></span>
+</button>
+<div class="chat-tip" id="chat-tip" role="button" tabindex="0">¡Hola! 👋 ¿Te ayudo a sumarte?</div>
+<div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Chat con Sol, asistente virtual de W-7" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-av" aria-hidden="true">S</div>
+    <div class="grow"><b>Sol · Asistente W-7</b><small>En línea · responde al instante</small></div>
+    <a class="chat-wa" id="chat-wa" href="#" aria-label="Escribirle al equipo por mail" title="Escribirle al equipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    <button class="chat-x" id="chat-x" type="button" aria-label="Cerrar chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="chat-body" id="chat-body" aria-live="polite"></div>
+  <div class="chat-foot">
+    <form class="chat-form" id="chat-form">
+      <textarea id="chat-input" rows="1" maxlength="800" placeholder="Escribí tu consulta…" aria-label="Tu mensaje"></textarea>
+      <button class="chat-send" id="chat-send" type="submit" aria-label="Enviar" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="chat-note">Asistente virtual con IA. Puede equivocarse: para temas de tu cuenta escribinos por mail.</p>
+  </div>
+</div>
+
+
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
 // Íconos (Lucide). Si el CDN falla, la página funciona igual sin íconos.
@@ -922,6 +1001,122 @@ form.addEventListener("submit", async (ev) => {
   btn.addEventListener("click", () => set(!document.body.classList.contains("menu-open")));
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+})();
+
+// Asistente virtual (Groq vía /api/chat)
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fab = $("chat-fab"), tip = $("chat-tip"), box = $("chat"), body = $("chat-body");
+  const form = $("chat-form"), input = $("chat-input"), send = $("chat-send");
+  if (!fab || !box) return;
+  const MAIL = "mailto:" + (CONFIG.contactEmail || "w7administracion@gmail.com") +
+    "?subject=" + encodeURIComponent("Consulta desde el chat de W-7") +
+    "&body=" + encodeURIComponent(["Hola! Vengo del chat de la web de W-7.", "", "Barrio y ciudad: ", "Consulta: "].join("\n"));
+  $("chat-wa").href = MAIL;
+  const WELCOME = "¡Hola! Soy Sol, la asistente virtual de W-7 👋\nTe ayudo a sumarte, te cuento cómo funciona o resolvemos tus dudas. ¿En qué te doy una mano?";
+  const QUICK = ["¿Cómo me sumo?", "¿Cuánto cuesta?", "Quiero compartir mi internet", "¿Funciona en iPhone?"];
+  const KEY = "w7-chat";
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch {}
+  let busy = false;
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-30))); } catch {} };
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const waBtn = '<a class="wa-go" href="' + esc(MAIL) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Escribir por mail</a>';
+  const render = (t) => {
+    const MARK = /\[(CONTACTO|WHATSAPP)\]/gi;
+    const wa = MARK.test(t);
+    let h = esc(t.replace(MARK, "").trim())
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:!?)])/g, (m, label, url, bare) =>
+        '<a href="' + (url || bare) + '" target="_blank" rel="noopener">' + (label || bare) + '</a>');
+    return h + (wa ? "\n" + waBtn : "");
+  };
+  const bubble = (role, text) => {
+    const el = document.createElement("div");
+    el.className = "msg " + (role === "user" ? "user" : "bot");
+    if (role === "user") el.textContent = text; else el.innerHTML = render(text);
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  };
+  const chips = () => {
+    const wrap = document.createElement("div");
+    wrap.className = "chips-q";
+    QUICK.forEach((q) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = q;
+      b.addEventListener("click", () => { wrap.remove(); ask(q); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  };
+  const paint = () => {
+    body.innerHTML = "";
+    bubble("bot", WELCOME);
+    history.forEach((m) => bubble(m.role, m.content));
+    if (!history.length) chips();
+  };
+  async function ask(text) {
+    if (busy || !text.trim()) return;
+    busy = true; send.disabled = true;
+    history.push({ role: "user", content: text.trim() });
+    bubble("user", text.trim());
+    save();
+    const el = bubble("bot", "");
+    el.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    let out = "";
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history }) });
+      let data = {};
+      try { data = await r.json(); } catch {}
+      if (!r.ok || !data.reply) throw new Error(data.error || "Uy, no pude responder ahora.");
+      out = data.reply;
+      el.innerHTML = render(out);
+      body.scrollTop = body.scrollHeight;
+      history.push({ role: "assistant", content: out });
+      save();
+    } catch (e) {
+      el.innerHTML = render(e.message + " Si querés, escribinos por mail. [CONTACTO]");
+      history.pop(); save();
+    } finally {
+      busy = false; send.disabled = !input.value.trim();
+    }
+  }
+  const open = () => {
+    document.body.classList.add("chat-open");
+    box.setAttribute("aria-hidden", "false"); fab.setAttribute("aria-expanded", "true");
+    tip.classList.remove("show");
+    if (!body.childElementCount) paint();
+    setTimeout(() => input.focus(), 200);
+  };
+  const close = () => {
+    document.body.classList.remove("chat-open");
+    box.setAttribute("aria-hidden", "true"); fab.setAttribute("aria-expanded", "false");
+    fab.focus();
+  };
+  fab.addEventListener("click", open);
+  tip.addEventListener("click", open);
+  tip.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+  $("chat-x").addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("chat-open")) close(); });
+  input.addEventListener("input", () => {
+    send.disabled = busy || !input.value.trim();
+    input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px";
+  });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = input.value; input.value = ""; input.style.height = "auto"; send.disabled = true;
+    ask(t);
+  });
+  // Globo de saludo una vez por visita
+  let seen = false; try { seen = sessionStorage.getItem("w7-tip") === "1"; } catch {}
+  if (!seen) setTimeout(() => {
+    if (document.body.classList.contains("chat-open")) return;
+    tip.classList.add("show");
+    try { sessionStorage.setItem("w7-tip", "1"); } catch {}
+    setTimeout(() => tip.classList.remove("show"), 8000);
+  }, 6000);
 })();
 </script>
 </body>
