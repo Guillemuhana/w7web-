@@ -236,8 +236,8 @@ h1,h2,h3{text-wrap:balance}
 .mesh-stage{position:relative;max-width:1774px;margin:0 auto}
 .mesh-media{position:relative;aspect-ratio:2/1;overflow:hidden;isolation:isolate}
 .mesh-mob{display:none}
-.mesh-par{position:absolute;inset:0;transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-10px),0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.mesh-scene{position:absolute;inset:0;transform-origin:62% 55%;animation:sceneIn 1.6s cubic-bezier(.2,.8,.2,1) both,kenBurns 22s ease-in-out 1.6s infinite alternate}
+.mesh-par{position:absolute;inset:0;transform:translate3d(calc(var(--mx)*-14px),0,0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mesh-scene{position:absolute;inset:0;transform-origin:55% 0;animation:sceneIn 1.6s cubic-bezier(.2,.8,.2,1) both,kenBurns 22s ease-in-out 1.6s infinite alternate}
 .mesh-scene picture,.mesh-scene img{display:block;width:100%;height:100%;object-fit:cover}
 .mesh-fx,.mesh-bokeh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mesh-bokeh{transform:translate3d(calc(var(--mx)*-34px),calc(var(--my)*-22px),0);transition:transform .8s cubic-bezier(.2,.8,.2,1);mix-blend-mode:screen}
@@ -272,8 +272,8 @@ h1,h2,h3{text-wrap:balance}
 .mesh-cta span i{display:grid;place-items:center;width:1.7em;height:1.7em;background:#fff;border-radius:50%;animation:playPulse 1.8s ease-out 5s infinite}
 .mesh-cta span svg{width:.9em;height:.9em;transition:transform .3s}
 .mesh-cta:hover span svg{transform:scale(1.25)}
-@keyframes sceneIn{from{transform:scale(1.18);filter:blur(10px) brightness(.55) saturate(.6)}to{transform:scale(1.05);filter:none}}
-@keyframes kenBurns{from{transform:scale(1.05)}to{transform:scale(1.1) translate(-1%,-.6%)}}
+@keyframes sceneIn{from{transform:scale(1.14);filter:blur(10px) brightness(.55) saturate(.6)}to{transform:scale(1.03);filter:none}}
+@keyframes kenBurns{from{transform:scale(1.03)}to{transform:scale(1.07) translateX(-.8%)}}
 @keyframes radar{to{rotate:360deg}}
 @keyframes arcDraw{to{stroke-dashoffset:0}}
 @keyframes arcFlow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
@@ -295,7 +295,7 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:699px){
   .mesh-media{aspect-ratio:941/1672;--rx:10.3%;--ry:35.9%;--rw:150%}
   .mesh-desk{display:none}.mesh-mob{display:block}
-  .mesh-scene{transform-origin:50% 60%}
+  .mesh-scene{transform-origin:50% 0}
   .mesh-cta{left:50%;bottom:2.5%;padding:12px 20px 14px;gap:8px;border-radius:20px;width:max-content;max-width:calc(100% - 32px)}
   .mesh-cta::after{border-radius:17px}
   .mesh-cta b{font-size:1.1rem}.mesh-cta span{font-size:1rem;padding:5px 6px 5px 20px}
@@ -305,7 +305,44 @@ h1,h2,h3{text-wrap:balance}
   .mesh-fx .pin,.mesh-fx .badge,.mesh-cta{opacity:1}
   .mesh-fx .arc{stroke-dashoffset:0}
   .mesh-fx .flow,.mesh-fx .spark,.mesh-fx .ring,.mesh-fx .tower,.mesh-fx .screen-wave,.mesh-fx .neon,.mesh-fx .shine,.mesh-fx .shine2,.mesh-radar,.mesh-bokeh,.mesh-fx .live-ring{display:none}
-  .mesh-scene{transform:scale(1.05)}
+  .mesh-scene{transform:none}
+}
+
+/* ===== Header transparente sobre el banner + menú hamburguesa ===== */
+header{position:fixed;left:0;right:0;top:0;z-index:40;background:linear-gradient(rgba(6,20,48,.55),rgba(6,20,48,0));backdrop-filter:none;-webkit-backdrop-filter:none;border:0;transition:background .35s,box-shadow .35s}
+header.scrolled{background:rgba(11,42,92,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.nav{height:64px;padding:0 16px;max-width:none}
+header .logo{color:#fff;font-size:1.45rem;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+header .logo svg{width:36px;height:36px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-join{display:none;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:.95rem;color:#0B2A5C;text-decoration:none;background:linear-gradient(#FFD84A,#FFC107);box-shadow:0 8px 24px -8px rgba(255,193,7,.7);transition:transform .2s,box-shadow .2s}
+.nav-join:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(255,193,7,.9)}
+.burger{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;display:grid;place-content:center;gap:5px;transition:background .25s,transform .25s}
+.burger:hover{background:rgba(255,255,255,.26);transform:scale(1.05)}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
+.burger span:nth-child(2){width:14px;margin-left:auto}
+.menu-open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0;transform:translateX(8px)}
+.menu-open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:96px 28px 40px;background:radial-gradient(circle at 85% 0%,rgba(45,191,198,.35),transparent 55%),rgba(8,26,60,.9);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);clip-path:circle(0 at calc(100% - 40px) 32px);visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.2,1),visibility 0s .65s}
+.menu-open .menu{clip-path:circle(150% at calc(100% - 40px) 32px);visibility:visible;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.menu-links{display:flex;flex-direction:column;gap:6px}
+.menu-links a,.menu-cta{opacity:0;transform:translateY(24px);transition:opacity .3s,transform .3s}
+.menu-open .menu-links a,.menu-open .menu-cta{opacity:1;transform:none;transition:opacity .5s calc(.2s + var(--i)*.06s),transform .6s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i)*.06s)}
+.menu-links a{display:flex;align-items:baseline;gap:16px;color:#fff;text-decoration:none;font-size:clamp(2rem,7vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.15;padding:4px 0}
+.menu-links a small{font-size:.9rem;font-weight:600;color:#7FE3FF;letter-spacing:.05em}
+.menu-links a:hover{color:#FFD84A}
+.menu-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:linear-gradient(#FFD84A,#FFC107);color:#0B2A5C;font-weight:800;text-decoration:none;box-shadow:0 14px 34px -10px rgba(255,193,7,.7)}
+body.menu-open{overflow:hidden}
+.mesh-banner{padding:0}
+@media (min-width:700px){
+  .nav{height:76px;padding:0 32px}
+  header .logo{font-size:1.7rem}header .logo svg{width:42px;height:42px}
+  .nav-join{display:inline-flex}
+  .menu{padding:120px 10vw 60px}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu,.menu-links a,.menu-cta,.burger span{transition:none!important}
 }
 </style>
 </head>
@@ -319,21 +356,27 @@ h1,h2,h3{text-wrap:balance}
 </svg>
 
 <header id="top">
-  <div class="wrap nav">
+  <div class="nav">
     <a href="#top" class="logo" aria-label="W-7 inicio">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DBFC6"/><stop offset="1" stop-color="#0E8791"/></linearGradient></defs><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7.5 13.2a12 12 0 0 1 17 0"/><path d="M10.8 16.6a7.4 7.4 0 0 1 10.4 0"/></g><circle cx="16" cy="21.4" r="2.2" fill="#fff"/></svg>
       W-7
     </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#precio">Precio</a>
-      <a href="#compartir">Compartir</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a href="#precio" class="btn btn-primary">Sumarme</a>
+    <div class="nav-right">
+      <a href="#precio" class="nav-join">Sumarme</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-links" aria-label="Principal">
+    <a href="#como-funciona" style="--i:0"><small>01</small>Cómo funciona</a>
+    <a href="#precio" style="--i:1"><small>02</small>Precio</a>
+    <a href="#compartir" style="--i:2"><small>03</small>Compartir</a>
+    <a href="#preguntas" style="--i:3"><small>04</small>Preguntas</a>
+    <a href="#contacto" style="--i:4"><small>05</small>Contacto</a>
+  </nav>
+  <a href="#precio" class="menu-cta" style="--i:5">Quiero sumarme · USD 4/mes</a>
+</div>
 
 <main>
 
@@ -959,6 +1002,22 @@ form.addEventListener("submit", async (ev) => {
     cta.style.setProperty("--ty", ((ev.clientY - r.top - r.height / 2) * .25).toFixed(1) + "px");
   });
   cta.addEventListener("pointerleave", () => { cta.style.setProperty("--tx", "0px"); cta.style.setProperty("--ty", "0px"); });
+})();
+
+// Menú hamburguesa
+(() => {
+  const btn = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  const set = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    menu.setAttribute("aria-hidden", !open);
+  };
+  btn.addEventListener("click", () => set(!document.body.classList.contains("menu-open")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 })();
 </script>
 </body>
